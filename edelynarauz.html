@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lapbook Digital — Arte</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;0,700;1,300;1,600&family=Outfit:wght@200;400;600&family=Anton&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0d0d0d;
+    --white: #f7f4ee;
+    --warm: #f0e8d8;
+    --rust: #bf4e2a;
+    --forest: #2e4a2e;
+    --navy: #1a2d4a;
+    --amber: #c8852a;
+    --rose: #b84a5a;
+    --sage: #6a8c6a;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; scroll-behavior:smooth; }
+
+  body {
+    background: var(--black);
+    font-family: 'Outfit', sans-serif;
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ─── PORTADA ─── */
+  #portada {
+    min-height: 100vh;
+    background: var(--warm);
+    color: var(--black);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px;
+  }
+
+  #portada::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 47px, rgba(0,0,0,0.06) 48px),
+      repeating-linear-gradient(90deg, transparent, transparent 47px, rgba(0,0,0,0.03) 48px);
+    pointer-events: none;
+  }
+
+  .portada-eyebrow {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 200;
+    font-size: 11px;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portada-titulo {
+    font-family: 'Anton', sans-serif;
+    font-size: clamp(90px, 20vw, 200px);
+    line-height: 0.85;
+    letter-spacing: -0.01em;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .portada-titulo .linea-1 { color: var(--black); }
+  .portada-titulo .linea-2 {
+    color: transparent;
+    -webkit-text-stroke: 2px var(--rust);
+  }
+
+  .portada-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    color: var(--navy);
+    margin-top: 28px;
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .portada-sep {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--rust), transparent);
+    margin: 36px auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .menu-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+  }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 20px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--black);
+    transition: background 0.2s, padding-left 0.2s;
+  }
+
+  .menu-item:hover { background: rgba(0,0,0,0.04); padding-left: 30px; }
+
+  .menu-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    color: var(--rust);
+    min-width: 24px;
+    font-weight: 600;
+  }
+
+  .menu-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    flex: 1;
+  }
+
+  .menu-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  /* ─── SECCIONES ─── */
+  .seccion {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+  }
+  .seccion.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 700px) {
+    .seccion { grid-template-columns: 1fr; }
+    .seccion .vis { min-height: 260px; }
+    .seccion.inv .texto { order: 1; }
+    .seccion.inv .vis   { order: 2; }
+  }
+
+  .seccion .texto {
+    padding: clamp(40px, 8vw, 90px) clamp(30px, 6vw, 70px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+  }
+
+  .seccion .vis {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .seccion.inv .texto { order: 2; }
+  .seccion.inv .vis   { order: 1; }
+
+  .sec-num {
+    font-family: 'Anton', sans-serif;
+    font-size: 140px;
+    color: rgba(255,255,255,0.04);
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .sec-tag {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0.55;
+    margin-bottom: 14px;
+  }
+
+  .sec-titulo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 6vw, 68px);
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 28px;
+  }
+
+  .sec-cuerpo {
+    font-size: 14px;
+    font-weight: 200;
+    line-height: 1.85;
+    opacity: 0.82;
+    max-width: 420px;
+  }
+  .sec-cuerpo p { margin-bottom: 14px; }
+  .sec-cuerpo strong { font-weight: 600; opacity: 1; }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 26px;
+  }
+  .chip {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 5px 13px;
+    border-radius: 1px;
+    border: 1px solid currentColor;
+    opacity: 0.6;
+  }
+
+  /* ─── LAND ART ─── */
+  #land { background: #1c2914; color: var(--white); }
+  #land .vis { background: #141d0f; }
+  #land .vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 55%, #2e4a1e 0%, #141d0f 70%);
+  }
+
+  /* ─── BIO ART ─── */
+  #bio { background: var(--warm); color: var(--black); }
+  #bio .vis { background: #ddeedd; }
+  #bio .vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 45% 50%, #aacfaa 0%, #ddeedd 65%);
+  }
+
+  /* ─── PERFORMANCE ─── */
+  #perf { background: #1a0a0a; color: var(--white); }
+  #perf .vis { background: #0d0505; }
+  #perf .vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 55% 40%, #6b1515 0%, #0d0505 65%);
+  }
+
+  /* ─── ARTE ─── */
+  #arte { background: #0e1828; color: var(--white); }
+  #arte .vis { background: #080f1a; }
+  #arte .vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, #1a3460 0%, #080f1a 65%);
+  }
+
+  /* ─── ARTE URBANO ─── */
+  #urbano { background: #0d0a05; color: var(--white); }
+  #urbano .vis { background: #080604; }
+  #urbano .vis::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 40% 60%, #5a3205 0%, #080604 65%);
+  }
+
+  /* ─── ICONOS SVG ─── */
+  .icono {
+    width: clamp(150px, 28vw, 260px);
+    height: clamp(150px, 28vw, 260px);
+    position: relative;
+    z-index: 1;
+    animation: flotar 7s ease-in-out infinite;
+  }
+  @keyframes flotar {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-16px); }
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #060606;
+    color: rgba(247,244,238,0.3);
+    text-align: center;
+    padding: 50px 20px;
+    font-size: 10px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  footer em { color: var(--rust); font-style: normal; }
+</style>
+</head>
+<body>
+
+<!-- ─── PORTADA ─── -->
+<section id="portada">
+  <p class="portada-eyebrow">Lapbook Digital · Educación Artística</p>
+  <h1 class="portada-titulo">
+    <span class="linea-1">LAP</span>
+    <span class="linea-2">BOOK</span>
+  </h1>
+  <p class="portada-sub">Cinco corrientes del arte contemporáneo</p>
+  <div class="portada-sep"></div>
+  <nav class="menu-nav">
+    <a class="menu-item" href="#land">
+      <span class="menu-num">01</span>
+      <span class="menu-text">Land Art</span>
+      <span class="menu-dot" style="background:#6a8c6a"></span>
+    </a>
+    <a class="menu-item" href="#bio">
+      <span class="menu-num">02</span>
+      <span class="menu-text">Bio Art</span>
+      <span class="menu-dot" style="background:#2e4a2e"></span>
+    </a>
+    <a class="menu-item" href="#perf">
+      <span class="menu-num">03</span>
+      <span class="menu-text">Performance</span>
+      <span class="menu-dot" style="background:#bf4e2a"></span>
+    </a>
+    <a class="menu-item" href="#arte">
+      <span class="menu-num">04</span>
+      <span class="menu-text">Arte</span>
+      <span class="menu-dot" style="background:#1a2d4a"></span>
+    </a>
+    <a class="menu-item" href="#urbano">
+      <span class="menu-num">05</span>
+      <span class="menu-text">Arte Urbano</span>
+      <span class="menu-dot" style="background:#c8852a"></span>
+    </a>
+  </nav>
+</section>
+
+<!-- ─── 01 LAND ART ─── -->
+<section class="seccion" id="land">
+  <div class="texto">
+    <div class="sec-num">01</div>
+    <p class="sec-tag" style="color:#6a8c6a">Corriente · Naturaleza como Lienzo</p>
+    <h2 class="sec-titulo">Land Art</h2>
+    <div class="sec-cuerpo">
+      <p>El <strong>Land Art</strong> es una corriente artística surgida en los años 60 y 70 en la que el paisaje natural —tierra, roca, agua, nieve— se convierte en soporte y material de la obra.</p>
+      <p>Los artistas intervienen directamente el territorio, creando obras efímeras o permanentes en lugares remotos. La naturaleza no es telón de fondo: <em>es la obra misma</em>.</p>
+      <p><strong>Referentes:</strong> Robert Smithson (Spiral Jetty, 1970), Andy Goldsworthy, Richard Long, Christo y Jeanne-Claude.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" style="color:#6a8c6a">Efímero</span>
+      <span class="chip" style="color:#6a8c6a">Territorio</span>
+      <span class="chip" style="color:#6a8c6a">Intervención</span>
+      <span class="chip" style="color:#6a8c6a">Años 60–70</span>
+    </div>
+  </div>
+  <div class="vis">
+    <svg class="icono" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="130" r="110" stroke="#2e4a1e" stroke-width="1" opacity="0.4"/>
+      <circle cx="130" cy="130" r="80"  stroke="#2e4a1e" stroke-width="1" opacity="0.4"/>
+      <circle cx="130" cy="130" r="50"  stroke="#2e4a1e" stroke-width="1" opacity="0.4"/>
+      <path d="M130 130 Q192 88 214 130 Q236 172 194 202 Q152 232 110 210 Q68 188 58 146 Q48 104 80 78 Q112 52 154 52 Q196 52 224 80" stroke="#6a8c6a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <ellipse cx="130" cy="196" rx="32" ry="11" fill="#2e4a1e" opacity="0.9"/>
+      <ellipse cx="90"  cy="174" rx="20" ry="8"  fill="#2e4a1e" opacity="0.7"/>
+      <ellipse cx="168" cy="180" rx="26" ry="9"  fill="#2e4a1e" opacity="0.8"/>
+      <circle cx="210" cy="52" r="16" stroke="#6a8c6a" stroke-width="2" fill="none"/>
+      <circle cx="210" cy="52" r="5"  fill="#6a8c6a"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ─── 02 BIO ART ─── -->
+<section class="seccion inv" id="bio">
+  <div class="vis">
+    <svg class="icono" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M90 20 C122 52 138 52 170 84 C138 116 122 116 90 148 C122 180 138 180 170 212 C138 244 122 244 90 260" stroke="#2e4a2e" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M170 20 C138 52 122 52 90 84 C122 116 138 116 170 148 C138 180 122 180 90 212 C122 244 138 244 170 260" stroke="#6a8c6a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <line x1="90" y1="84"  x2="170" y2="84"  stroke="#2e4a2e" stroke-width="2" opacity="0.6"/>
+      <line x1="90" y1="148" x2="170" y2="148" stroke="#2e4a2e" stroke-width="2" opacity="0.6"/>
+      <line x1="90" y1="212" x2="170" y2="212" stroke="#2e4a2e" stroke-width="2" opacity="0.6"/>
+      <circle cx="130" cy="62"  r="13" fill="#aacfaa" stroke="#2e4a2e" stroke-width="1.5"/>
+      <circle cx="130" cy="126" r="13" fill="#aacfaa" stroke="#2e4a2e" stroke-width="1.5"/>
+      <circle cx="130" cy="190" r="13" fill="#aacfaa" stroke="#2e4a2e" stroke-width="1.5"/>
+      <circle cx="130" cy="62"  r="4" fill="#2e4a2e"/>
+      <circle cx="130" cy="126" r="4" fill="#2e4a2e"/>
+      <circle cx="130" cy="190" r="4" fill="#2e4a2e"/>
+    </svg>
+  </div>
+  <div class="texto">
+    <div class="sec-num" style="color:rgba(0,0,0,0.05)">02</div>
+    <p class="sec-tag" style="color:#2e4a2e">Corriente · Ciencia y Vida</p>
+    <h2 class="sec-titulo" style="color:var(--black)">Bio Art</h2>
+    <div class="sec-cuerpo" style="color:var(--black)">
+      <p>El <strong>Bio Art</strong> explora la intersección entre arte, biología y biotecnología. Los artistas trabajan con tejidos vivos, bacterias, ADN, células y organismos como materiales creativos.</p>
+      <p>Cuestiona los límites éticos de la ciencia, la manipulación genética y la relación del ser humano con la vida. Sus obras pueden ser cultivos bacterianos, organismos transgénicos o instalaciones con materia orgánica viva.</p>
+      <p><strong>Referentes:</strong> Eduardo Kac (GFP Bunny), Oron Catts, Ionat Zurr, Joe Davis.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" style="color:#2e4a2e">Biotecnología</span>
+      <span class="chip" style="color:#2e4a2e">ADN</span>
+      <span class="chip" style="color:#2e4a2e">Ética</span>
+      <span class="chip" style="color:#2e4a2e">Organismos</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 03 PERFORMANCE ─── -->
+<section class="seccion" id="perf">
+  <div class="texto">
+    <div class="sec-num">03</div>
+    <p class="sec-tag" style="color:#bf4e2a">Corriente · Cuerpo y Acción</p>
+    <h2 class="sec-titulo">Performance</h2>
+    <div class="sec-cuerpo">
+      <p>El <strong>Arte de Performance</strong> usa el cuerpo del artista como medio de expresión en tiempo real. La acción en sí misma es la obra: no existe objeto físico que la contenga.</p>
+      <p>Surgido en los años 60, rompe los límites entre arte y vida cotidiana. Puede ser íntimo o masivo, silencioso o ruidoso, breve o de larga duración. El público puede ser testigo pasivo o participante activo.</p>
+      <p><strong>Referentes:</strong> Marina Abramović, Yoko Ono, Joseph Beuys, Chris Burden, Tino Sehgal.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" style="color:#bf4e2a">Cuerpo</span>
+      <span class="chip" style="color:#bf4e2a">Tiempo Real</span>
+      <span class="chip" style="color:#bf4e2a">Efímero</span>
+      <span class="chip" style="color:#bf4e2a">Acción</span>
+    </div>
+  </div>
+  <div class="vis">
+    <svg class="icono" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="48" r="22" stroke="#bf4e2a" stroke-width="2.5" fill="none"/>
+      <circle cx="130" cy="48" r="8" fill="#bf4e2a" opacity="0.4"/>
+      <line x1="130" y1="70" x2="130" y2="155" stroke="#bf4e2a" stroke-width="3" stroke-linecap="round"/>
+      <path d="M130 98 Q86 74 58 94" stroke="#bf4e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M130 98 Q174 74 202 94" stroke="#bf4e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M130 155 Q108 196 88 224" stroke="#bf4e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M130 155 Q156 196 172 224" stroke="#bf4e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M58 94 Q38 136 50 168"   stroke="#b84a5a" stroke-width="1.5" fill="none" opacity="0.5" stroke-dasharray="4 4"/>
+      <path d="M202 94 Q222 136 210 168" stroke="#b84a5a" stroke-width="1.5" fill="none" opacity="0.5" stroke-dasharray="4 4"/>
+      <line x1="22" y1="238" x2="238" y2="238" stroke="#bf4e2a" stroke-width="1" opacity="0.25"/>
+      <circle cx="44"  cy="248" r="5" fill="#bf4e2a" opacity="0.35"/>
+      <circle cx="76"  cy="252" r="5" fill="#bf4e2a" opacity="0.35"/>
+      <circle cx="108" cy="249" r="5" fill="#bf4e2a" opacity="0.35"/>
+      <circle cx="152" cy="249" r="5" fill="#bf4e2a" opacity="0.35"/>
+      <circle cx="184" cy="252" r="5" fill="#bf4e2a" opacity="0.35"/>
+      <circle cx="216" cy="248" r="5" fill="#bf4e2a" opacity="0.35"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ─── 04 ARTE ─── -->
+<section class="seccion inv" id="arte">
+  <div class="vis">
+    <svg class="icono" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="130" cy="102" r="52" stroke="#1a3460" stroke-width="2.5" fill="none"/>
+      <circle cx="130" cy="102" r="28" stroke="#1a3460" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path d="M110 130 L110 150 Q130 162 150 150 L150 130" stroke="#c8852a" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="110" y1="150" x2="110" y2="166" stroke="#c8852a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="150" y1="150" x2="150" y2="166" stroke="#c8852a" stroke-width="2" stroke-linecap="round"/>
+      <line x1="107" y1="166" x2="153" y2="166" stroke="#c8852a" stroke-width="2.5"/>
+      <line x1="107" y1="176" x2="153" y2="176" stroke="#c8852a" stroke-width="2.5"/>
+      <line x1="130" y1="36"  x2="130" y2="20"  stroke="#1a3460" stroke-width="2" stroke-linecap="round"/>
+      <line x1="193" y1="62"  x2="206" y2="50"  stroke="#1a3460" stroke-width="2" stroke-linecap="round"/>
+      <line x1="215" y1="124" x2="232" y2="124" stroke="#1a3460" stroke-width="2" stroke-linecap="round"/>
+      <line x1="67"  y1="62"  x2="54"  y2="50"  stroke="#1a3460" stroke-width="2" stroke-linecap="round"/>
+      <line x1="45"  y1="124" x2="28"  y2="124" stroke="#1a3460" stroke-width="2" stroke-linecap="round"/>
+      <text x="76" y="228" font-family="Georgia,serif" font-style="italic" font-size="13" fill="#1a3460" opacity="0.6">La idea es la obra</text>
+    </svg>
+  </div>
+  <div class="texto">
+    <div class="sec-num">04</div>
+    <p class="sec-tag" style="color:#4a7abf">Corriente · Concepto e Idea</p>
+    <h2 class="sec-titulo">Arte</h2>
+    <div class="sec-cuerpo">
+      <p>El <strong>Arte Conceptual</strong> postula que la idea o el concepto detrás de una obra es más importante que su ejecución formal o su estética. La obra puede ser una instrucción, un texto o una simple declaración.</p>
+      <p>Cuestiona qué es el arte, quién lo define y cuál es su función social. La desmaterialización del objeto artístico es su gesto más radical: el arte no necesita existir físicamente para ser arte.</p>
+      <p><strong>Referentes:</strong> Marcel Duchamp, Joseph Kosuth, Sol LeWitt, Lawrence Weiner, On Kawara.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" style="color:#4a7abf">Idea</span>
+      <span class="chip" style="color:#4a7abf">Lenguaje</span>
+      <span class="chip" style="color:#4a7abf">Desmaterialización</span>
+      <span class="chip" style="color:#4a7abf">Concepto</span>
+    </div>
+  </div>
+</section>
+
+<!-- ─── 05 ARTE URBANO ─── -->
+<section class="seccion" id="urbano">
+  <div class="texto">
+    <div class="sec-num">05</div>
+    <p class="sec-tag" style="color:#c8852a">Corriente · Espacio Público</p>
+    <h2 class="sec-titulo">Arte Urbano</h2>
+    <div class="sec-cuerpo">
+      <p>El <strong>Arte Urbano</strong> —o Street Art— convierte las paredes, puentes y superficies de la ciudad en lienzos. Incluye grafiti, murales, stencil, paste-up e instalaciones efímeras en el espacio público.</p>
+      <p>Es un arte accesible, sin barreras de sala ni museo. Puede ser denuncia social, belleza pura o ambas cosas. Sus obras dialogan directamente con la comunidad que las rodea.</p>
+      <p><strong>Referentes:</strong> Banksy, Jean-Michel Basquiat, Keith Haring, Shepard Fairey (OBEY), Os Gemeos.</p>
+    </div>
+    <div class="chips">
+      <span class="chip" style="color:#c8852a">Grafiti</span>
+      <span class="chip" style="color:#c8852a">Mural</span>
+      <span class="chip" style="color:#c8852a">Stencil</span>
+      <span class="chip" style="color:#c8852a">Espacio Público</span>
+    </div>
+  </div>
+  <div class="vis">
+    <svg class="icono" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="18" y="72" width="224" height="158" fill="#1a1005" rx="2"/>
+      <line x1="18" y1="102" x2="242" y2="102" stroke="#0a0805" stroke-width="1.5" opacity="0.6"/>
+      <line x1="18" y1="132" x2="242" y2="132" stroke="#0a0805" stroke-width="1.5" opacity="0.6"/>
+      <line x1="18" y1="162" x2="242" y2="162" stroke="#0a0805" stroke-width="1.5" opacity="0.6"/>
+      <line x1="18" y1="192" x2="242" y2="192" stroke="#0a0805" stroke-width="1.5" opacity="0.6"/>
+      <line x1="50"  y1="72" x2="50"  y2="102" stroke="#0a0805" stroke-width="1" opacity="0.4"/>
+      <line x1="100" y1="72" x2="100" y2="102" stroke="#0a0805" stroke-width="1" opacity="0.4"/>
+      <line x1="155" y1="72" x2="155" y2="102" stroke="#0a0805" stroke-width="1" opacity="0.4"/>
+      <line x1="200" y1="72" x2="200" y2="102" stroke="#0a0805" stroke-width="1" opacity="0.4"/>
+      <path d="M130 148 L139 126 L147 148 L170 140 L153 155 L162 178 L130 163 L98 178 L107 155 L90 140 Z" fill="#c8852a" opacity="0.95"/>
+      <path d="M36 183 Q52 170 68 183 Q84 196 100 183" stroke="#bf4e2a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M168 183 Q184 170 200 183 Q214 194 226 178" stroke="#1a2d4a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <rect x="224" y="22" width="14" height="42" rx="5" fill="#c8852a"/>
+      <rect x="226" y="17" width="10" height="10" rx="2" fill="#a06820"/>
+      <path d="M218 28 Q206 40 200 52" stroke="#c8852a" stroke-width="2" fill="none" opacity="0.7" stroke-dasharray="3 3"/>
+    </svg>
+  </div>
+</section>
+
+<footer>
+  Lapbook Digital &nbsp;·&nbsp; <em>Arte</em> &nbsp;·&nbsp; Educación Artística Contemporánea
+</footer>
+
+<script>
+  const secs = document.querySelectorAll('.seccion');
+  const obs = new IntersectionObserver(es => {
+    es.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  secs.forEach(s => obs.observe(s));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior:'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
